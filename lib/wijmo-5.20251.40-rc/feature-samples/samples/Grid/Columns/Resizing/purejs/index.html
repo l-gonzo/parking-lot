@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>MESCIUS Wijmo FlexGrid Resizing Columns</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SystemJS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/systemjs/0.21.5/system.src.js" integrity="sha512-skZbMyvYdNoZfLmiGn5ii6KmklM82rYX2uWctBhzaXPxJgiv4XBwJnFGr5k8s+6tE1pcR1nuTKghozJHyzMcoA==" crossorigin="anonymous"></script>
+    <script src="systemjs.config.js"></script>
+    <script>
+        System.import('./src/app');
+    </script>
+</head>
+
+<body>
+    <main class="container-fluid">
+        <label>
+            Column Resize Mode
+            <div id="columnResize"></div>
+        </label>
+        <div id="theGrid"></div>
+
+        <div class="panel panel-warning">
+            <div class="panel-heading">
+                To resize multiple columns at once, select a range and press the control
+                key while resizing one of the columns in the selected range.
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,26 @@
+<template>
+    <div class="container-fluid">
+        <wj-flex-chart :itemsSource="data" bindingX="Date" chartType="Area" :palette="palette">
+            <wj-flex-chart-legend position="None"></wj-flex-chart-legend>
+            <wj-flex-chart-axis wjProperty="axisX" :labelAngle=-45></wj-flex-chart-axis>
+            <wj-flex-chart-axis wjProperty="axisY" title="Temperature(°C)"></wj-flex-chart-axis>
+            <wj-flex-chart-series binding="MeanTemp" name="Mean Temperature"></wj-flex-chart-series>
+
+            <wj-flex-chart-animation animationMode="Point"></wj-flex-chart-animation>
+        </wj-flex-chart>
+    </div>
+</template>
+
+<script setup>
+import * as chart from "@mescius/wijmo.chart";
+import { getData } from "./data";
+import { ref } from "vue";
+
+const data = ref(getData());
+</script>
+
+<style>
+body {
+    margin-bottom: 24px;
+}
+</style>

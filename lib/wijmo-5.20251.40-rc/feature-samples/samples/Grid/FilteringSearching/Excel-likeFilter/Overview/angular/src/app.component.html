@@ -1,0 +1,13 @@
+<main class="container-fluid">
+    <div>
+        <input type="checkbox" #cbShowIncludeSelection />
+        <label>Show include selection option in value filter</label>
+    </div>
+    <div [innerHTML]="logText" class="log">
+    </div>
+    <wj-flex-grid #flex
+        [(itemsSource)]="data"
+        (initialized)="flexInitialized(flex)">
+        <wj-flex-grid-filter #filter [showIncludeSelection]="cbShowIncludeSelection.checked"></wj-flex-grid-filter>
+    </wj-flex-grid>
+</main>

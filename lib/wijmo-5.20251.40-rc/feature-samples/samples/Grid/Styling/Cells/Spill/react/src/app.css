@@ -1,0 +1,26 @@
+.wj-flexgrid {
+  max-height: 300px;
+}
+
+.wj-cell.spill {
+  overflow: visible;
+  z-index: 1 !important;
+  /* render over empty cells */
+}
+
+.wj-cell[aria-selected=true]:not(.wj-state-active, .spill){
+  z-index: 1 !important; /* render editable cells */
+}
+
+.wj-flexgrid .wj-marquee,
+.wj-flexgrid .wj-colheaders,
+.wj-flexgrid .wj-rowheaders,
+.wj-flexgrid .wj-topleft {
+  z-index: 2 !important;
+  /* render over spill cells */
+}
+
+.wj-flexgrid .wj-cells .wj-row .wj-cell.wj-state-selected,
+.wj-flexgrid .wj-cells .wj-row .wj-cell.wj-state-multi-selected {
+    color: #000;
+}

@@ -1,0 +1,9 @@
+.wj-flexgrid {
+  height: 250px;
+  margin: 6px 0px;
+}
+
+#rowCount,
+#cellCount {
+  font-weight: bold;
+}

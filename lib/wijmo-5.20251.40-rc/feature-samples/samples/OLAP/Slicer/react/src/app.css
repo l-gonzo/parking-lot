@@ -1,0 +1,9 @@
+.wj-pivotgrid {
+  max-height: 300px;
+}
+
+#sample-slicer {
+  display: block;
+  max-height: 200px;
+  margin: 12px;
+}

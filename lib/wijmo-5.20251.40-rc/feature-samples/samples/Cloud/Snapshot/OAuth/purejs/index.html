@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>MESCIUS Wijmo Snapshot Gsi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Firestore web client libraries -->
+    <script src="https://www.gstatic.com/firebasejs/7.21.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.21.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.21.1/firebase-firestore.js"></script>
+
+    <!-- SystemJS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/systemjs/0.21.5/system.src.js" integrity="sha512-skZbMyvYdNoZfLmiGn5ii6KmklM82rYX2uWctBhzaXPxJgiv4XBwJnFGr5k8s+6tE1pcR1nuTKghozJHyzMcoA==" crossorigin="anonymous"></script>
+    <script src="systemjs.config.js"></script>
+
+    <!-- Gsi -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script>
+        System.import('./src/app');
+    </script>
+</head>
+<body>
+    <div class="container-fluid">
+
+        <!-- sign in -->
+        <div class="auth">
+            <div id="g_id_onload"
+                data-client_id="4727401369-ia1ur90eb7et0udmkvugc8i7c3v7u4t4.apps.googleusercontent.com"
+                data-context="signin"
+                data-ux_mode="popup"
+                data-auto_prompt="false">
+            </div>
+
+            <div class="g_id_signin"
+                data-type="standard"
+                data-shape="rectangular"
+                data-theme="outline"
+                data-text="signin"
+                data-size="large"
+                data-logo_alignment="left">
+            </div>  
+        </div>
+
+        <!-- show the grid -->
+        <div id="theGrid"></div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<main className="container-fluid">
+<div class="flex-grow-0">
+    <div id="freezeControls">
+        <h2 class="text-center">Grid Freeze Cells API</h2>
+        <div class="inputs">
+            <div class="inputRow">
+                <div class="ctrl">
+                    <label for="topFreeze" class="form-label">Freeze Rows (Top):</label>
+                    <input #topFreeze type="number" id="topFreeze" min="0" value="0" class="form-control"
+                        (change)="handleInputChange(topFreeze, bottomFreeze, leftFreeze, rightFreeze)" />
+                </div>
+                <div class="ctrl">
+                    <label for="bottomFreeze" class="form-label">Freeze Rows (Bottom):</label>
+                    <input #bottomFreeze type="number" id="bottomFreeze" min="0" value="0" class="form-control"
+                        (change)="handleInputChange(topFreeze, bottomFreeze, leftFreeze, rightFreeze)" />
+                </div>
+            </div>
+            <div class="inputRow">
+                <div class="ctrl">
+                    <label for="leftFreeze" class="form-label">Freeze Columns (Left):</label>
+                    <input #leftFreeze type="number" id="leftFreeze" min="0" value="0" class="form-control"
+                        (change)="handleInputChange(topFreeze, bottomFreeze, leftFreeze, rightFreeze)" />
+                </div>
+                <div class="ctrl">
+                    <label for="rightFreeze" class="form-label">Freeze Columns (Right):</label>
+                    <input #rightFreeze type="number" id="rightFreeze" min="0" value="0" class="form-control"
+                        (change)="handleInputChange(topFreeze, bottomFreeze, leftFreeze, rightFreeze)" />
+                </div>
+            </div>
+        </div>
+        <div class="d-grid gap-2 freezeBtns">
+            <button type="button" class="btn btn-primary" id="btnFreezeCells"
+                (click)="freezeCells(topFreeze, bottomFreeze, leftFreeze, rightFreeze)">Apply Freeze</button>
+            <button type="button" class="btn btn-primary" id="btnClearFreezeCells" (click)="clearFreezeCells(topFreeze, bottomFreeze, leftFreeze, rightFreeze)">Clear
+                Freeze</button>
+        </div>
+        <p id="errorMsg" class="text-center">{{ errorMessage }}</p>
+    </div>
+</div>
+
+<div class="flex-grow-1">
+    <wj-flex-grid #flex [allowPinning]="'Both'" [(itemsSource)]="data"></wj-flex-grid>
+</div>
+</main>

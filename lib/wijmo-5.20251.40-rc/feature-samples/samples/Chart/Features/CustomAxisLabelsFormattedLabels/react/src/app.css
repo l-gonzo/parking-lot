@@ -1,0 +1,8 @@
+.high-value {
+  fill: darkgreen;
+  font-weight: bold;
+}
+
+.low-value {
+  fill: darkred;
+}

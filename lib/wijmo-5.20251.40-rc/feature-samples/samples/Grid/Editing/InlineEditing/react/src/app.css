@@ -1,0 +1,12 @@
+.wj-flexgrid {
+  max-height: 200px;
+  margin-bottom: 12px;
+}
+
+#tplBtnViewMode {
+  display: none;
+}
+
+#tplBtnEditMode {
+  display: none;
+}

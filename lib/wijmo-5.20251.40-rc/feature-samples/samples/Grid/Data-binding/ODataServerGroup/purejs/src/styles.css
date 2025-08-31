@@ -1,0 +1,26 @@
+.wj-flexgrid {
+    height: 500px;
+}
+body {
+    margin-bottom: 20pt;
+}
+
+label{
+    padding: 0 10px;
+}
+
+.wj-pager{
+    margin-bottom: 5px;
+}
+
+.spinner{
+    position: absolute;
+    z-index: 10;
+    opacity: .5;
+}
+.spinner img {
+    margin: auto;
+    position: relative;
+    top:40%;
+    left:45%;
+}

@@ -1,0 +1,52 @@
+<main class="container-fluid">
+    <div class="panel-group">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h4 class="panel-title">
+                    Set Sort Order
+                </h4>
+            </div>
+            <div class="panel-body">
+                <ul class="list-inline">
+                    <li>FlexGrid </li>
+                    <li>
+                        <select #cboFlexGridSortOrder (change)="cboFlexGridSortOrder_change()" aria-label="FlexGrid SortOrder">
+                            <option value="AscDesc" selected>AscDesc</option>
+                            <option value="DescAsc">DescAsc</option>
+                            <option value="AscDescNone">AscDescNone</option>
+                            <option value="DescAscNone">DescAscNone</option>
+                        </select>
+                    </li>
+                </ul>
+                <ul class="list-inline">
+                    <li>Columns </li>
+                    <li>
+                        <select #cboColumns (change)="cboColumns_change()" aria-label="Select Column">
+                            <option value="-1" selected>--Select Column--</option>
+                        </select>
+                    </li>
+                    <li>
+                        <select #cboColumnSortOrder (change)="cboColumnSortOrder_change()" aria-label="Column SortOrder" disabled>
+                            <option value="null" selected>Default</option>
+                            <option value="AscDesc">AscDesc</option>
+                            <option value="DescAsc">DescAsc</option>
+                            <option value="AscDescNone">AscDescNone</option>
+                            <option value="DescAscNone">DescAscNone</option>
+                        </select>
+                    </li>
+                </ul>
+                <ul class="list-inline" #colList>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <wj-flex-grid #flex
+        [deferResizing]="true"
+        [(itemsSource)]="data"
+        [sortOrder]="'AscDesc'">
+        <wj-flex-grid-column [binding]="'id'" [header]="'ID'" [width]="60" [allowSorting]="false"></wj-flex-grid-column>
+        <wj-flex-grid-column [binding]="'country'" [header]="'Country'" [sortOrder]="'AscDescNone'" ></wj-flex-grid-column>
+        <wj-flex-grid-column [binding]="'sales'" [header]="'Sales'" [sortOrder]="'DescAsc'"></wj-flex-grid-column>
+        <wj-flex-grid-column [binding]="'expenses'" [header]="'Expenses'"></wj-flex-grid-column>
+    </wj-flex-grid>
+</main>

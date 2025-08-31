@@ -1,0 +1,68 @@
+import 'bootstrap.css';
+import '@mescius/wijmo.styles/wijmo.css';
+import ReactDOM from 'react-dom/client';
+import React from 'react';
+import * as wjGrid from '@mescius/wijmo.react.grid';
+import './app.css';
+import { data } from './data';
+function App() {
+    return (<main className="container-fluid">
+      <h4>Example 1:</h4>
+      <p>
+        This grid has four columns. The first is 80 pixels wide and can be resized between
+        40 and 160 pixels. The other three have widths of 2*, *, and *, and cannot be
+        resized using the mouse.
+      </p>
+      <p>
+        Notice that the second column is twice as wide as the third and fourth columns, and that
+        they keep these proportions even as you resize the first column or the whole grid.
+      </p>
+      <wjGrid.FlexGrid itemsSource={data} autoClipboard={false}>
+        <wjGrid.FlexGridColumn header="Date" binding="start" width={80} minWidth={40} maxWidth={160}/>
+        <wjGrid.FlexGridColumn header="Product" binding="product" width="2*" allowResizing={false}/>
+        <wjGrid.FlexGridColumn header="Revenue" binding="amount" width="*" allowResizing={false}/>
+        <wjGrid.FlexGridColumn header="Expense" binding="amount2" format="n0" width="*" allowResizing={false}/>
+      </wjGrid.FlexGrid>
+      <br />
+      <br />
+      <h4>Example 2:</h4>
+      <p>
+        This grid shows how you can make any column stretch to fill the available space. In this case,
+        we set the width of the second column to * to achieve that effect.
+      </p>
+      <p>
+        We also set the minimum width of the second column to 100 pixels in order to prevent it from
+        getting too narrow when the other columns in the grid are resized, and we prevent users from
+        resizing this column with the mouse.
+      </p>
+      <wjGrid.FlexGrid itemsSource={data} autoClipboard={false}>
+        <wjGrid.FlexGridColumn header="Date" binding="start" width={80}/>
+        <wjGrid.FlexGridColumn header="Product" binding="product" width="*" minWidth={100} allowResizing={false}/>
+        <wjGrid.FlexGridColumn header="Revenue" binding="amount" format="n0" width={120}/>
+      </wjGrid.FlexGrid>
+      <br />
+      <br />
+      <h4>
+        Example 3:
+      </h4>
+      <p>
+        This example sets all widths to *, which means the space available is divided equally among them.
+        Resize the browser and notice how the grid resizes and the columns fill it up equally.
+      </p>
+      <p>
+        Also, unlike the other examples, this one sets the allowResizing property of the entire grid rather
+        than an individual column. We set this one to None, but you may also choose Columns, Rows, or Both.
+      </p>
+      <wjGrid.FlexGrid itemsSource={data} autoClipboard={false} allowResizing="None">
+        <wjGrid.FlexGridColumn header="Date" binding="start" width="*"/>
+        <wjGrid.FlexGridColumn header="Product" binding="product" width="*" minWidth={100}/>
+        <wjGrid.FlexGridColumn header="Revenue" binding="amount" format="n0" width="*"/>
+        <wjGrid.FlexGridColumn header="Expense" binding="amount2" format="n0" width="*"/>
+      </wjGrid.FlexGrid>
+    </main>);
+}
+const container = document.getElementById('app');
+if (container) {
+    const root = ReactDOM.createRoot(container);
+    root.render(<App />);
+}

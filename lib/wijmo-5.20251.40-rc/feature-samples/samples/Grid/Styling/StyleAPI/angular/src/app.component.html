@@ -1,0 +1,77 @@
+<main class="container-fluid">
+    <div class="col-md-4">
+		<div class="panel-group">
+			<div class="panel panel-default">
+                <div class="panel-heading">
+                    <h4 class="panel-title">
+                        Toggle Class
+                    </h4>
+                </div>
+                <div class="panel-body">
+                    <ul class="list-inline">
+						<li>
+                            <button class="btn btn-default" id="applyStyle1" (click)="toggleClass()">Toggle Class on Selection</button>
+                        </li>
+						<li>
+                            <button class="btn btn-default" id="applyStyle4" (click)="toggleClassOnHeaders()">Toggle Class on Headers</button>
+                        </li>
+					</ul>
+				</div>
+			</div>
+		</div>
+    </div>
+    <div class="col-md-4">
+		<div class="panel-group">
+			<div class="panel panel-default">
+                <div class="panel-heading">
+                    <h4 class="panel-title">
+                        Apply & Remove Styles
+                    </h4>
+                </div>
+                <div class="panel-body">
+                    <ul class="list-inline">
+						<li>
+                            <wj-combo-box #combo [itemsSource]="comboData">                                   
+                            </wj-combo-box>
+						</li>
+						<li>
+                            <button class="btn btn-default" id="applyStyle2" (click)="applyStyle()">Apply</button>
+                        </li>
+						<li>
+							<button class="btn btn-default" id="removeStyle2" (click)="removeStyle()">Remove</button>
+                        </li>
+					</ul>
+				</div>
+			</div>
+		</div>
+    </div>
+    <div class="col-md-4">
+		<div class="panel-group">
+			<div class="panel panel-default">
+                <div class="panel-heading">
+                    <h4 class="panel-title">
+                        Clear Styles
+                    </h4>
+                </div>
+                <div class="panel-body">
+                    <ul class="list-inline">
+						<li>
+                            <button class="btn btn-default" id="clearAllStyles1" (click)="clearRangeStyles()">Clear all styles from selection</button>
+                        </li>
+						<li>
+                            <button class="btn btn-default" id="clearAllStyles2" (click)="clearAllStyles()">Clear all styles from Grid</button>
+                        </li>
+					</ul>
+				</div>
+			</div>
+		</div>
+    </div>
+    <br/>
+    <!-- the grid -->
+    <wj-flex-grid #flex
+        [itemsSource]="data"
+        [allowSorting]="false"
+        [allowDragging]="false"
+        (initialized)="flexInitialized(flex)">
+    </wj-flex-grid>
+</main>

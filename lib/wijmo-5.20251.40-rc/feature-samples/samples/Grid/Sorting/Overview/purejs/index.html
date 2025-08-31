@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>MESCIUS Wijmo FlexGrid Sorting</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SystemJS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/systemjs/0.21.5/system.src.js" integrity="sha512-skZbMyvYdNoZfLmiGn5ii6KmklM82rYX2uWctBhzaXPxJgiv4XBwJnFGr5k8s+6tE1pcR1nuTKghozJHyzMcoA==" crossorigin="anonymous"></script>
+    <script src="systemjs.config.js"></script>
+    <script>
+        System.import('./src/app');
+    </script>
+</head>
+
+<body>
+    <main class="container-fluid">
+        <div class="panel-group">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h4 class="panel-title">
+                        Set Sort Order
+                    </h4>
+                </div>
+                <div class="panel-body">
+                    <ul class="list-inline">
+                        <li>FlexGrid </li>
+                        <li>
+                            <select id="cboFlexGridSortOrder" aria-label="FlexGrid SortOrder">
+                                <option value="AscDesc" selected>AscDesc</option>
+                                <option value="DescAsc">DescAsc</option>
+                                <option value="AscDescNone">AscDescNone</option>
+                                <option value="DescAscNone">DescAscNone</option>
+                            </select>
+                        </li>
+                    </ul>
+                    <ul class="list-inline">
+                        <li>Columns </li>
+                        <li>
+                            <select id="cboColumns" aria-label="Select Column">
+                                <option value="-1" selected>--Select Column--</option>
+                            </select>
+                        </li>
+                        <li>
+                            <select id="cboColumnSortOrder" aria-label="Column SortOrder" disabled>
+                                <option value="null" selected>Default</option>
+                                <option value="AscDesc">AscDesc</option>
+                                <option value="DescAsc">DescAsc</option>
+                                <option value="AscDescNone">AscDescNone</option>
+                                <option value="DescAscNone">DescAscNone</option>
+                            </select>
+                        </li>
+                    </ul>
+                    <ul class="list-inline" id="colList">
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div id="theGrid"></div>
+    </main>
+</body>
+
+</html>

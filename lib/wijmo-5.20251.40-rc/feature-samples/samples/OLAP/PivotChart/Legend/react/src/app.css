@@ -1,0 +1,12 @@
+.wj-pivotchart {
+  margin: auto;
+}
+
+.wj-pivotchart .wj-flexchart {
+  border: none;
+  height: 300px;
+}
+
+.wj-combobox {
+  margin-left: 10px;
+}

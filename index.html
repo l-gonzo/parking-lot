@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login & Registro</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="./bootstrap-5.3.7-dist/css/bootstrap.min.css" />
+    <script src="./lib/jquery-3.7.1.min.js"></script>
+    <script src="./bootstrap-5.3.7-dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        body {
+            background-color: #121212;
+            color: #e0e0e0;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+        }
+
+        .container.text-center.text-white.mb-5 {
+            margin-top: 3rem; 
+        }
+
+        .container {
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+            max-width: 480px;
+        }
+
+        .card {
+            background-color: #1f1f1f;
+            border-radius: 1rem;
+            border: 1px solid #333;
+            color: #fff;
+            box-shadow: 0 8px 24px rgb(13 110 253 / 0.15);
+            transition: box-shadow 0.3s ease-in-out;
+        }
+
+        .card:hover {
+            box-shadow: 0 12px 36px rgb(13 110 253 / 0.25);
+        }
+
+        .form-control {
+            background-color: #2c2c2c;
+            color: #fff;
+            border: 1.5px solid #444;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control::placeholder {
+            color: #aaaaaa;
+            opacity: 1;
+        }
+
+        .form-control:focus {
+            background-color: #2c2c2c;
+            color: #fff;
+            border-color: #0d6efd;
+            box-shadow: 0 0 8px #0d6efd99;
+        }
+
+        label {
+            color: #ccc;
+            font-weight: 600;
+        }
+
+        .nav-tabs {
+            border-bottom: 1px solid #444;
+        }
+
+        .nav-tabs .nav-link {
+            border: none;
+            border-bottom: 2px solid transparent;
+            background-color: transparent;
+            color: #888;
+            font-weight: 600;
+            transition: color 0.3s, border-color 0.3s;
+        }
+
+        .nav-tabs .nav-link:hover {
+            color: #0d6efd;
+        }
+
+        .nav-tabs .nav-link.active {
+            border-color: #0d6efd;
+            color: #0d6efd;
+            font-weight: 700;
+        }
+
+        .btn-primary,
+        .btn-success {
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgb(13 110 253 / 0.3);
+            font-weight: 600;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #0b5ed7;
+            box-shadow: 0 6px 18px rgb(11 94 215 / 0.5);
+        }
+
+        .btn-success:hover {
+            background-color: #157347;
+            box-shadow: 0 6px 18px rgb(21 115 71 / 0.5);
+        }
+
+        .img-fluid {
+            border: 1px solid #444;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding-top: 2rem;
+                padding-bottom: 2rem;
+                max-width: 100%;
+            }
+
+            .btn-primary,
+            .btn-success {
+                font-size: 1.1rem;
+                padding: 0.75rem 1rem;
+            }
+        }
+    </style>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+
+</head>
+
+<body>
+    <div class="container text-center text-white mb-5">
+        <h1 class="display-4 fw-bold">Bienvenido</h1>
+        <h6 class="lead text-white">Inicia sesión o regístrate para continuar</h6>
+    </div>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12">
+
+                <ul class="nav nav-tabs mb-4" id="authTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="login-tab" data-bs-toggle="tab" data-bs-target="#login"
+                            type="button" role="tab" aria-controls="login" aria-selected="true">Login</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="register-tab" data-bs-toggle="tab" data-bs-target="#register"
+                            type="button" role="tab" aria-controls="register" aria-selected="false">Registro</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content" id="authTabsContent">
+
+                    <div class="tab-pane fade show active" id="login" role="tabpanel" aria-labelledby="login-tab">
+                        <div class="card p-4 shadow-sm">
+                            <h4 class="mb-3 fw-bold text-white">Iniciar Sesión</h4>
+                            <form>
+                                <div class="mb-3">
+                                    <label for="loginEmail" class="form-label">Correo electrónico</label>
+                                    <input type="email" class="form-control" id="loginEmail"
+                                        placeholder="usuario@correo.com" autocomplete="username" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="loginPassword" class="form-label">Contraseña</label>
+                                    <input type="password" class="form-control" id="loginPassword"
+                                        placeholder="********" autocomplete="current-password" required>
+                                </div>
+                                <button type="button" class="btn btn-primary w-100" onclick="login()">Ingresar</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="register" role="tabpanel" aria-labelledby="register-tab">
+                        <div class="card p-4 shadow-sm">
+                            <h4 class="mb-3 fw-bold text-white">Registrarse</h4>
+                            <form>
+                                <div class="mb-3">
+                                    <label for="regName" class="form-label">Nombre completo</label>
+                                    <input type="text" class="form-control" id="regName" placeholder="Tu nombre"
+                                        required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="regEmail" class="form-label">Correo electrónico</label>
+                                    <input type="email" class="form-control" id="regEmail"
+                                        placeholder="usuario@correo.com" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="regDescription" class="form-label">Descripción</label>
+                                    <input type="text" class="form-control" id="regDescription"
+                                        placeholder="Descripción...">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="regPassword" class="form-label">Contraseña</label>
+                                    <input type="password" class="form-control" id="regPassword" placeholder="********"
+                                        required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="regConfirmPassword" class="form-label">Confirmar contraseña</label>
+                                    <input type="password" class="form-control" id="regConfirmPassword"
+                                        placeholder="********" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="photoInput" class="form-label">Selecciona una imagen</label>
+                                    <input class="form-control" type="file" id="photoInput" accept="image/*">
+                                </div>
+
+                                <div class="mb-3 text-center">
+                                    <img id="previewImage" src="" alt="Vista previa" class="img-fluid rounded shadow-sm"
+                                        style="max-height: 250px; display: none;">
+                                </div>
+                                <button type="button" class="btn btn-success w-100"
+                                    onclick="registerUser()">Registrarse</button>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(function () {
+            $('#photoInput').on('change', function (event) {
+                const input = event.target;
+                if (input.files && input.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        $('#previewImage').attr('src', e.target.result).show();
+                    };
+                    reader.readAsDataURL(input.files[0]);
+                } else {
+                    $('#previewImage').hide();
+                }
+            });
+        });
+    </script>
+
+    <script src="./js/auth.js"></script>
+</body>
+
+</html>

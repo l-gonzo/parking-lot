@@ -1,0 +1,13 @@
+<main class="container-fluid">
+    <!-- the grid -->
+    <wj-flex-grid #flex
+        [showPlaceholders]="true"
+        [(itemsSource)]="data">
+        <wj-flex-grid-column [binding]="'id'" [header]="'ID'" [width]="50" [isReadOnly]="true"></wj-flex-grid-column>
+        <wj-flex-grid-column [binding]="'country'" [header]="'Country'" [isRequired]="false" [placeholder]="'Please input the country'"></wj-flex-grid-column>
+        <wj-flex-grid-column [binding]="'sales'" [header]="'Sales'" [format]="'n2'" [isRequired]="false"></wj-flex-grid-column>
+        <wj-flex-grid-column [binding]="'expenses'" [header]="'Expenses'" [format]="'n2'"></wj-flex-grid-column>
+        <wj-flex-grid-column [binding]="'overdue'" [header]="'Overdue'" [width]="160">
+        </wj-flex-grid-column>
+    </wj-flex-grid>
+</main>

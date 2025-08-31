@@ -1,0 +1,49 @@
+<main class="container-fluid">
+  <div class="row">
+    <div class="col-sm-4 col-md-4">
+      <h3>
+        Edit the ColumnCollection
+      </h3>
+      <div class="row">
+        <div class="col-md-5">
+          <wj-list-box class="wide" [itemsSource]="columnsAvailable"></wj-list-box>
+        </div>
+
+        <div class="col-md-2">
+          <button type="button" aria-label="right button" class="btn btn-default btn-lg btn-block" title="Add Column"
+          [disabled]="columnsAvailable.currentItem == null" (click)="addColumn(columnsAvailable.currentItem)">
+            <span class="wj-glyph-right"></span>
+          </button>
+          <button type="button" aria-label="left button" class="btn btn-default btn-lg btn-block" title="Remove Column"
+            [disabled]="columns.currentItem == null" (click)="removeColumn()">
+            <span class="wj-glyph-left"></span>
+          </button>
+          <button type="button" aria-label="up button" class="btn btn-default btn-lg btn-block" title="Move Column Up"
+            [disabled]="columns.currentPosition <= 0" (click)="moveColumn(-1)">
+            <span class="wj-glyph-up"></span>
+          </button>
+          <button type="button" aria-label="down button" class="btn btn-default btn-lg btn-block" title="Move Column Down"
+            [disabled]="columns.currentPosition >= columns.itemCount - 1" (click)="moveColumn(+1)">
+            <span class="wj-glyph-down"></span>
+          </button>
+        </div>
+
+        <div class="col-md-5">
+          <wj-list-box class="wide" [itemsSource]="columns"></wj-list-box>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-8 col-md-8">
+      <h3>
+        See the result here
+      </h3>
+      <ul>
+        <li *ngFor="let col of columns.items">{{columnHeaderCase(col)}}</li>
+      </ul>
+      <wj-flex-grid #flex class="wide" [itemsSource]="data" (draggingColumn)="shouldTrackByIndex=false;" (draggedColumn)="draggedColumn(flex)">
+        <wj-flex-grid-column *ngFor="let col of columns.items; trackBy: trackByIndex;" [binding]="col" [header]="columnHeaderCase(col)" [dataType]="getColumnDataType(col)">
+        </wj-flex-grid-column>
+      </wj-flex-grid>
+    </div>
+  </div>
+</main>

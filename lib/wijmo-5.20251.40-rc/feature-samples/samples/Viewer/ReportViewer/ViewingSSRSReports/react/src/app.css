@@ -1,0 +1,18 @@
+label {
+  margin-right: 3px;
+}
+
+.container-fluid .wj-viewer {
+  width: 100%;
+  display: block;
+}
+
+.report-names {
+  margin: 10px;
+}
+
+@media print {
+  .report-names {
+    display: none;
+  }
+}

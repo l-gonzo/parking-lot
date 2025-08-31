@@ -1,0 +1,39 @@
+<section class="container py-5">
+    <h2 class="mb-4 text-center">Panel de Administración</h2>
+
+    <div class="row g-3 align-items-end mb-5">
+        <div class="col-md-4">
+            <label for="start-date" class="form-label fw-semibold">Desde</label>
+            <input type="date" id="start-date" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label for="end-date" class="form-label fw-semibold">Hasta</label>
+            <input type="date" id="end-date" class="form-control" />
+        </div>
+        <div class="col-md-4 d-grid">
+            <button class="btn btn-primary" id="filter-button" onclick="fetchAndRenderAll();">Cargar estadísticas</button>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-6 mb-5">
+            <h5 class="text-center">Entradas por Día</h5>
+            <div id="chart-entries-per-day" style="height: 300px;"></div>
+        </div>
+        <div class="col-lg-6 mb-5">
+            <h5 class="text-center">Entradas por Tipo de Vehículo</h5>
+            <div id="chart-vehicle-types" style="height: 300px;"></div>
+        </div>
+        <div class="col-12 mb-5">
+            <h5 class="text-center">Ingresos por Día</h5>
+            <div id="chart-revenue" style="height: 300px;"></div>
+        </div>
+    </div>
+
+    <h4 class="mb-3">Usuarios Registrados</h4>
+    <div id="usersGrid" class="mb-5 border rounded shadow-sm p-2 bg-white"></div>
+
+    <h4 class="mb-3">Vehículos Registrados</h4>
+    <div id="vehiclesGrid" class="border rounded shadow-sm p-2 bg-white"></div>
+
+</section>

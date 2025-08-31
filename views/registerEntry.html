@@ -1,0 +1,55 @@
+<section id="register-entry" class="container">
+    <h1>Registrar acceso</h1>
+
+    <label for="choose-vehicle">Vehículos registrados</label>
+    <select id="choose-vehicle" class="form-select" onchange="getVehicleInfoById();">
+        <option value="" disabled hidden selected>Selecciona un vehículo</option>
+    </select>
+
+    <button class="btn btn-primary w-100 mt-3 mb-4" data-bs-toggle="modal" data-bs-target="#registerModal"
+        onclick="getVehiclesTypes();">Registrar vehículo</button>
+
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="registerModalLabel">Registrar vehículo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <label for="license-to-register">Placa del carro</label>
+                    <input type="text" id="license-to-register" class="form-control mb-3" />
+
+                    <label for="type-to-register">Tipo del carro</label>
+                    <select id="type-to-register" class="form-select">
+                        <option value="" disabled hidden selected>Tipo de vehículo</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" onclick="addVehicle();">Guardar</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="hidden" id="vehicle-id" />
+
+    <label for="license-to-entry">Placa del carro</label>
+    <input type="text" id="license-to-entry" class="form-control mb-3" />
+
+    <label for="type-to-entry">Tipo del carro</label>
+    <input type="text" id="type-to-entry" class="form-control mb-3" />
+
+    <input type="hidden" id="type-id-to-entry" />
+
+    <label for="entry-gate-to-entry">Puerta de entrada</label>
+    <input type="text" id="entry-gate-to-entry" class="form-control mb-4" />
+
+    <button class="btn btn-success w-100" onclick="registerEntry();">Registrar acceso</button>
+
+    <canvas id="barcodeCanvas" style="display: none;"></canvas>
+
+    <iframe src="" id="entry-pdf" frameborder="0" aria-label="PDF de entrada generada"></iframe>
+</section>

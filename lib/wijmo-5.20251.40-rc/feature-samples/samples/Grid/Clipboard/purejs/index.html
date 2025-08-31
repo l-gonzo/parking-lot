@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>MESCIUS Wijmo FlexGrid Clipboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SystemJS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/systemjs/0.21.5/system.src.js" integrity="sha512-skZbMyvYdNoZfLmiGn5ii6KmklM82rYX2uWctBhzaXPxJgiv4XBwJnFGr5k8s+6tE1pcR1nuTKghozJHyzMcoA==" crossorigin="anonymous"></script>
+    <script src="systemjs.config.js"></script>
+    <script>
+        System.import('./src/app');
+    </script>
+</head>
+<body>
+    <main class="container-fluid">
+        <h2>
+            Default Grid
+        </h2>
+        <p>
+            Copy and paste cell ranges like in Excel. During copying, a notification, similar to Excel, will pop up to indicate the process of copying cell ranges.
+        </p>
+        <div id="theGrid"></div>
+        <div id="thePopup" class="popup">
+            Some cells you are pasting are readonly and will not be updated.
+            All other cells will be updated with pasted content.
+        </div>
+        <h2>
+            Read-Only Grid
+        </h2>
+        <p>
+            Copy data and column header information (pasting not allowed).
+        </p>
+        <div id="theCustomGrid"></div>
+    </main>
+</body>
+</html>

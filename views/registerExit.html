@@ -1,0 +1,51 @@
+<section id="register-exit" class="container">
+
+    <div id="exit-info">
+        <h1>Registrar salida de vehículo</h1>
+
+
+        <div class="card" style="background-color: transparent;">
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label for="exit-gate-to-exit">Puerta de salida</label>
+                        <input type="text" id="exit-gate-to-exit" class="form-control" placeholder="Ej. 2" />
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="barcode-folio">Folio o código de barras</label>
+                        <input type="text" id="barcode-folio" class="form-control" placeholder="Ej. 1024-12-9-3" />
+                    </div>
+
+                    <div class="col-12">
+                        <label for="select-barcode-by-vehicle">Selecciona el vehículo</label>
+                        <select id="select-barcode-by-vehicle" class="form-select" onchange="generateBarcode();">
+                            <option value="" disabled selected hidden>Selecciona un vehículo</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12 text-center">
+                        <canvas id="barcode-to-exit"></canvas>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary mt-3" onclick="registerExit();">Registrar salida</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="total-fee" style="display: none;">
+        <h1>Total a pagar</h1>
+        <div class="card-body">
+            <div card="card">
+                <div class="row g-3">
+                    <h1 id="total-price">$0.00</h1>
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>
+
+</section>

@@ -1,0 +1,88 @@
+<template>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-6">
+                <wj-pivot-panel :itemsSource="ng"></wj-pivot-panel>
+            </div>
+            <div class="col-sm-6">
+                <wj-pivot-grid :itemsSource="ng"></wj-pivot-grid>
+            </div>
+        </div>
+    </div>
+</template>
+
+<script setup>
+import "@mescius/wijmo.touch";
+import { PivotEngine } from "@mescius/wijmo.olap";
+import { getData } from "./data";
+import { ref } from "vue";
+
+const ng = ref(
+    new PivotEngine({
+        autoGenerateFields: false,
+        itemsSource: getData(10000),
+        showColumnTotals: "GrandTotals",
+        showRowTotals: "Subtotals",
+        fields: [
+            { binding: "product", header: "Product" },
+            { binding: "date", header: "Date", format: 'yyyy "Q"q' },
+            {
+                header: "Range",
+                dataType: "String",
+                aggregate: "Cnt",
+
+                // use getValue to calculate the sales range (High, Medium, or Low)
+                getValue: (item) => {
+                    let sales = item.sales;
+                    return sales <= 13 ? "Low" : sales >= 17 ? "High" : "Medium";
+                },
+            },
+            { binding: "sales", header: "Sales", format: "n0" },
+            { binding: "downloads", header: "Downloads", format: "n0" },
+            {
+                header: "Conversion",
+                dataType: "Number",
+                format: "p0",
+
+                // getAggregateValue computes an aggregate from a summary row (Sales/Downloads)
+                getAggregateValue: (row) => (row.Downloads ? row.Sales / row.Downloads : 0),
+            },
+        ],
+
+        rowFields: ["Date", "Range"],
+        valueFields: ["Sales", "Downloads", "Conversion"],
+    }),
+);
+</script>
+
+<style>
+.wj-pivotgrid {
+    max-height: 400px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23);
+}
+
+.wj-pivotgrid .wj-cell.spark {
+    padding: 8px;
+    overflow: visible;
+}
+
+.wj-pivotgrid .wj-cell.spark svg {
+    overflow: visible;
+    stroke: currentColor;
+    fill: currentColor;
+}
+
+.wj-pivotgrid .wj-cell.spark.spark-up svg {
+    color: #009000;
+    /* green for up */
+}
+
+.wj-pivotgrid .wj-cell.spark.spark-down svg {
+    color: #d00000;
+    /* red for down */
+}
+
+body {
+    margin-bottom: 48pt;
+}
+</style>

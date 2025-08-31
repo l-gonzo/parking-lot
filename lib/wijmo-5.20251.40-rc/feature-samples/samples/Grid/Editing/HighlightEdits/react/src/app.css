@@ -1,0 +1,8 @@
+.wj-flexgrid {
+    max-height: 220px;
+    margin: 10px;
+}
+
+.wj-flexgrid .cell-changed {
+    background-color: lightpink;
+}

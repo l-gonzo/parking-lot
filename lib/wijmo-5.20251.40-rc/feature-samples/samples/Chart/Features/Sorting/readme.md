@@ -1,0 +1,10 @@
+Sorting
+======================
+
+The [FlexChart](/wijmo/api/classes/wijmo_chart.flexchart.html) allows you to visualize tabular data as business charts. It provides a variety of options about how to present and interact with the data, including [selection](/wijmo/docs/Topics/Chart/Advanced/Selection), [zooming](/wijmo/docs/Topics/Chart/Advanced/Zooming), [drill-down](/wijmo/docs/Topics/Chart/Advanced/Grouping-Drilldown), [formatting](/wijmo/docs/Topics/Chart/Advanced/Conditional-Format), etc.
+
+Like all Wijmo controls, the chart delegates all data-related tasks to the [CollectionView](/wijmo/api/classes/wijmo.collectionview.html) class, so if you want to filter, sort, or group the data, you can do it using the [CollectionView](/wijmo/api/classes/wijmo.collectionview.html). It may be useful to think of the [FlexChart](/wijmo/api/classes/wijmo_chart.flexchart.html) as a special type of data grid, where columns are represented by series and rows are data points on the chart.
+
+When you set the chart's [itemsSource](/wijmo/api/classes/wijmo_chart.flexchart.html#itemssource) property to an array, or **ObservableArray**, the chart automatically creates a CollectionView instance to wrap the original array. This CollectionView is exposed by the [collectionView](/wijmo/api/classes/wijmo_chart.flexchart.html#collectionview) property in case you want to access it.
+
+[Learn about FlexChart](/wijmo-flexchart) | [Sorting Documentation](/wijmo/docs/Topics/Chart/Advanced/Sorting-Filtering) | [FlexChart API Reference](/wijmo/api/classes/wijmo_chart.flexchart.html)

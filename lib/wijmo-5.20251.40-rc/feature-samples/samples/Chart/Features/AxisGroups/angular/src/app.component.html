@@ -1,0 +1,33 @@
+<div class="container-fluid">
+    <div>
+        <wj-menu #groups header="Groups" [value]="'Show'" (itemClicked)="groupsChanged(groups)">
+            <wj-menu-item value="None">None</wj-menu-item>
+            <wj-menu-item value="Show">Show</wj-menu-item>
+            <wj-menu-item value="ShowGrid">ShowGrid</wj-menu-item>
+        </wj-menu>
+
+        <wj-menu #positions header="Position" [(value)]="position" (itemClicked)="positionChanged(positions)">
+            <wj-menu-item value="Bottom">Bottom</wj-menu-item>
+            <wj-menu-item value="Top">Top</wj-menu-item>
+            <wj-menu-item value="Left">Left</wj-menu-item>
+            <wj-menu-item value="Right">Right</wj-menu-item>
+        </wj-menu>
+    </div>
+
+    <wj-flex-chart [header]="'Sales By Category'" [bindingX]="'product'" [itemsSource]="view" [chartType]="isBar ? 'Bar' : 'Column'">
+        <wj-flex-chart-legend [position]="'None'">
+        </wj-flex-chart-legend>
+
+        <wj-flex-chart-series [name]="'Sales'" [binding]="'sales'">
+        </wj-flex-chart-series>
+
+        <wj-flex-chart-axis [wjProperty]="'axisX'" [axisLine]="true" [groupsOptions]="options" 
+            [position]="isBar ? 'Auto' : position" [majorGrid]="isBar" [labelAngle]="isBar ? 0 : -90">
+        </wj-flex-chart-axis>
+
+        <wj-flex-chart-axis [wjProperty]="'axisY'" [axisLine]="true" [groupsOptions]="options"
+            [position]="isBar ? position : 'Auto'" [majorGrid]="!isBar">
+        </wj-flex-chart-axis>
+
+    </wj-flex-chart>
+</div>

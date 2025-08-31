@@ -1,0 +1,13 @@
+<div class="container-fluid">
+    <!-- sign in -->
+    <div class="auth">
+        <div id="signIn"></div>
+    </div>
+    <wj-flex-grid #grid
+        selectionMode="MultiRange"
+        [showMarquee]="true"
+        [isReadOnly]="!user"
+        [itemsSource]="products"
+        (loadedRows)="loadedRows(grid)">
+    </wj-flex-grid>
+</div>

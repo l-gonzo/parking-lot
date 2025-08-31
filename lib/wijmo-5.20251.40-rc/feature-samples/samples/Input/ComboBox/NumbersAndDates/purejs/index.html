@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>MESCIUS Wijmo ComboBox with Numbers and Dates</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SystemJS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/systemjs/0.21.5/system.src.js" integrity="sha512-skZbMyvYdNoZfLmiGn5ii6KmklM82rYX2uWctBhzaXPxJgiv4XBwJnFGr5k8s+6tE1pcR1nuTKghozJHyzMcoA==" crossorigin="anonymous"></script>
+    <script src="systemjs.config.js"></script>
+    <script>
+        System.import('./src/app');
+    </script>
+</head>
+
+<body>
+    <main class="container-fluid">
+        <p>
+            You can use ComboBoxes to select from lists of numbers:
+        </p>
+        <div class="form-group">
+            <label>
+                Select a number:
+                <div id="theComboNumber"></div>
+            </label>
+        </div>
+        <p>
+            You have selected this number: <b id="theNumber"></b>.
+        </p>
+
+        <hr />
+        
+        <p>
+            You can use ComboBoxes to select from lists of dates. In this case, we use the <b>formatItem</b> event to
+            format the date objects using Wijmo's <b>Globalize</b> class:
+        </p>
+        <div class="form-group">
+            <label>
+                Select a date:
+                <div id="theComboDate"></div>
+            </label>
+        </div>
+        <p>
+            You have selected this date: <b id="theDate"></b>.
+        </p>
+    </main>
+</body>
+
+</html>

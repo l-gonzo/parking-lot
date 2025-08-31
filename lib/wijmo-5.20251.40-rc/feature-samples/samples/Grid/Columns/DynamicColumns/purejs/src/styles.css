@@ -1,0 +1,13 @@
+.wj-flexgrid {
+    width: 100%;
+    height: 400px;
+}
+  
+.wj-listbox {
+    width: 100%;
+    height: 225px;
+}
+
+.btn-block{
+    min-width: 50px;
+}

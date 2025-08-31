@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>MESCIUS Wijmo OLAP Pivot Grid Row Column Expand Collapse</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SystemJS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/systemjs/0.21.5/system.src.js" integrity="sha512-skZbMyvYdNoZfLmiGn5ii6KmklM82rYX2uWctBhzaXPxJgiv4XBwJnFGr5k8s+6tE1pcR1nuTKghozJHyzMcoA==" crossorigin="anonymous"></script>
+    <script src="systemjs.config.js"></script>
+    <script>
+        System.import('./src/app');
+    </script>
+</head>
+<body>
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-sm-5">
+          <div id="pivotPanel"></div>
+        </div>
+        <div class="col-sm-7">
+          <div id="pivotGrid"></div>
+        </div>
+      </div>
+    	<p>
+    		You can configure the <b>PivotEngine</b> to show the subtotals
+    		before or after the data using the <b>totalsBeforeData</b>
+    		property:
+    	</p>
+    	<label>
+    		totalsBeforeData:
+    		<input id="totalsBeforeData" type="checkbox">
+    	</label>
+    	<p>
+    		You can configure the <b>PivotGrid</b> to make row and column
+    		groups collapsible using the <b>collapsibleSubtotals</b>
+    		property:
+    	</p>
+    	<label>
+    		collapsibleSubtotals:
+    		<input id="collapsibleSubtotals" type="checkbox" checked>
+    	</label>
+    </div>
+
+</body>
+</html>

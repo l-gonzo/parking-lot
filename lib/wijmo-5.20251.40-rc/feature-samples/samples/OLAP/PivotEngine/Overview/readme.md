@@ -1,0 +1,6 @@
+PivotEngine
+===========
+
+The [PivotEngine](/wijmo/api/classes/wijmo_olap.pivotengine.html) is the main data management class for [wijmo.olap](/wijmo/api/modules/wijmo_olap.html). It manages the raw data and allows user to build view definitions by configuring fields and field lists. Data summaries can be viewed using the [PivotGrid](/wijmo/api/classes/wijmo_olap.pivotgrid.html) and [PivotChart](/wijmo/api/classes/wijmo_olap.pivotchart.html) controls. To start using the [PivotEngine](/wijmo/api/classes/wijmo_olap.pivotengine.html), bind your data source to the [itemsSource](/wijmo/api/classes/wijmo_olap.pivotengine.html#itemssource) property. This example shows a [FlexGrid](/wijmo/api/classes/wijmo_grid.flexgrid.html) with raw data and a [PivotGrid](/wijmo/api/classes/wijmo_olap.pivotgrid.html) with summarized data from the [PivotEngine](/wijmo/api/classes/wijmo_olap.pivotengine.html).
+
+[Learn about OLAP](/wijmo-olap) | [PivotEngine API Reference](/wijmo/api/classes/wijmo_olap.pivotengine.html)

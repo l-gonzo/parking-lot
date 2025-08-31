@@ -1,0 +1,7 @@
+.wj-flexchart {
+   max-width:800px;
+}
+
+.wj-flexchart .wj-axis-x .wj-line {
+   stroke-width: 0.5px;
+}

@@ -1,0 +1,22 @@
+.wj-flexgrid {
+    height: 300px;
+}
+.wj-flexgrid .wj-rowheaders .wj-cell {
+    font-size: 80%;
+    padding-top: .5em;
+}
+body {
+    margin-bottom: 20pt;
+}
+
+.spinner{
+    position: absolute;
+    z-index: 10;
+    opacity: .5;
+}
+.spinner img {
+    margin: auto;
+    position: relative;
+    top:40%;
+    left:45%;
+}

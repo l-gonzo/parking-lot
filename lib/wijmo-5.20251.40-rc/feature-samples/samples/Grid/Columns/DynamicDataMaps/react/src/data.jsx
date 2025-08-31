@@ -1,0 +1,48 @@
+import { DataMap } from '@mescius/wijmo.grid';
+export const countries = [
+    { id: 0, name: 'US' },
+    { id: 1, name: 'Germany' },
+    { id: 2, name: 'UK' },
+    { id: 3, name: 'Japan' },
+    { id: 4, name: 'Italy' },
+    { id: 5, name: 'Greece' }
+];
+export const cities = [
+    { id: 0, country: 0, name: 'Washington' },
+    { id: 1, country: 0, name: 'Miami' },
+    { id: 2, country: 0, name: 'Seattle' },
+    { id: 3, country: 1, name: 'Bonn' },
+    { id: 4, country: 1, name: 'Munich' },
+    { id: 5, country: 1, name: 'Berlin' },
+    { id: 6, country: 2, name: 'London' },
+    { id: 7, country: 2, name: 'Oxford' },
+    { id: 8, country: 2, name: 'Bath' },
+    { id: 9, country: 3, name: 'Tokyo' },
+    { id: 10, country: 3, name: 'Sendai' },
+    { id: 11, country: 3, name: 'Kobe' },
+    { id: 12, country: 4, name: 'Rome' },
+    { id: 13, country: 4, name: 'Florence' },
+    { id: 14, country: 4, name: 'Milan' },
+    { id: 15, country: 5, name: 'Athens' },
+    { id: 16, country: 5, name: 'Santorini' },
+    { id: 17, country: 5, name: 'Thebes' }
+];
+const createCityDataMap = () => {
+    const map = new DataMap(cities, 'id', 'name');
+    // override cityMap's getDisplayValues method to get cities that
+    // correspond to the current item's country
+    map.getDisplayValues = (dataItem) => {
+        const validCities = cities.filter(city => city.country === dataItem.country);
+        return validCities.map(city => city.name);
+    };
+    return map;
+};
+export const countryMap = new DataMap(countries, 'id', 'name');
+export const cityMap = createCityDataMap();
+export const data = cities.map(city => ({
+    country: city.country,
+    city: city.id,
+    downloads: Math.round(Math.random() * 20000),
+    sales: Math.random() * 10000,
+    expenses: Math.random() * 5000
+}));

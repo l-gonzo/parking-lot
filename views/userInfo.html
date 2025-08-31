@@ -1,0 +1,57 @@
+<section class="container py-5">
+    <div class="card p-4 shadow-sm" style="background-color: transparent;">
+        <h4 class="mb-3 fw-bold text-white">Registrarse</h4>
+        <form>
+            <div class="container d-flex justify-content-between mb-4">
+                <button type="button" class="btn btn-outline-primary w-25" onclick="showSection('info')">Editar
+                    Información</button>
+                <button type="button" class="btn btn-outline-primary w-25" onclick="showSection('photo')">Cambiar
+                    Foto</button>
+                <button type="button" class="btn btn-outline-primary w-25" onclick="showSection('password')">Cambiar
+                    Contraseña</button>
+            </div>
+
+            <div id="section-info">
+                <div class="mb-3">
+                    <label for="updName" class="form-label">Nombre completo</label>
+                    <input type="text" class="form-control" id="updName">
+                </div>
+                <div class="mb-3">
+                    <label for="updEmail" class="form-label">Correo electrónico</label>
+                    <input type="email" class="form-control" id="updEmail">
+                </div>
+                <div class="mb-3">
+                    <label for="updDescription" class="form-label">Descripción</label>
+                    <input type="text" class="form-control" id="updDescription">
+                </div>
+                <button type="button" class="btn btn-success w-100" onclick="updateInfo()">Actualizar
+                    información</button>
+            </div>
+
+            <div id="section-photo" style="display: none;">
+                <div class="mb-3">
+                    <label for="photoInput" class="form-label">Nueva foto</label>
+                    <input class="form-control" type="file" id="photoInput" accept="image/*">
+                </div>
+                <div class="mb-3 text-center">
+                    <img id="previewImage" src="" alt="Vista previa" class="img-fluid rounded shadow-sm"
+                        style="max-height: 250px; display: none;">
+                </div>
+                <button type="button" class="btn btn-success w-100" onclick="updatePhoto()">Actualizar foto</button>
+            </div>
+
+            <div id="section-password" style="display: none;">
+                <div class="mb-3">
+                    <label for="updPassword" class="form-label">Nueva contraseña</label>
+                    <input type="password" class="form-control" id="updPassword">
+                </div>
+                <div class="mb-3">
+                    <label for="updConfirmPassword" class="form-label">Confirmar nueva contraseña</label>
+                    <input type="password" class="form-control" id="updConfirmPassword">
+                </div>
+                <button type="button" class="btn btn-success w-100" onclick="updatePassword()">Actualizar
+                    contraseña</button>
+            </div>
+        </form>
+    </div>
+</section>

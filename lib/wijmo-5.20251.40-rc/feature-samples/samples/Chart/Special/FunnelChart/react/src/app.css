@@ -1,0 +1,9 @@
+.wj-flexchart {
+  height: 300px;
+}
+
+label {
+  width: 100px;
+  text-align: right;
+  margin-right: 3px;
+}

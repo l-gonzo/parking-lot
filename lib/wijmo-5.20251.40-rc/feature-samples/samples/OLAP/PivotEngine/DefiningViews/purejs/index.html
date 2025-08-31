@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>MESCIUS Wijmo OLAP Pivot Engine Defining Views</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SystemJS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/systemjs/0.21.5/system.src.js" integrity="sha512-skZbMyvYdNoZfLmiGn5ii6KmklM82rYX2uWctBhzaXPxJgiv4XBwJnFGr5k8s+6tE1pcR1nuTKghozJHyzMcoA==" crossorigin="anonymous"></script>
+    <script src="systemjs.config.js"></script>
+    <script>
+        System.import('./src/app');
+    </script>
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div id="buttons" class="buttons">
+            <button id="basic" class="btn btn-success">
+                Quarterly/Platform View
+            </button>
+            <button id="region" class="btn btn-success">
+                Regional View
+            </button>
+            <button id="agent-product" class="btn btn-success">
+                Agent/Product View
+            </button>
+            <button id="quarter-month" class="btn btn-success">
+                Quarterly/Monthly View
+            </button>
+        </div>
+
+        <p>
+            Use these buttons to save and load views:
+        </p>
+        <div class="buttons">
+            <button id="save" class="btn btn-primary">
+                Save View
+            </button>
+            <button id="load" class="btn btn-primary">
+                Load View
+            </button>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-6">
+                <p>
+                    Use the <b>PivotPanel</b> control to edit the view:
+                </p>
+                <div id="pivotPanel"></div>
+            </div>
+            <div class="col-sm-6">
+                <p>
+                    Use the <b>PivotGrid</b> control to see the results:
+                </p>
+                <div id="pivotGrid"></div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>MESCIUS Wijmo FlexGrid Dynamic Columns</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SystemJS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/systemjs/0.21.5/system.src.js" integrity="sha512-skZbMyvYdNoZfLmiGn5ii6KmklM82rYX2uWctBhzaXPxJgiv4XBwJnFGr5k8s+6tE1pcR1nuTKghozJHyzMcoA==" crossorigin="anonymous"></script>
+    <script src="systemjs.config.js"></script>
+    <script>
+        System.import('./src/app');
+    </script>
+</head>
+
+<body>
+    <main class="container-fluid">
+      <div class="row">
+        <div class="col-sm-4 col-md-4">
+          <h3>Edit the ColumnCollection</h3>
+          <div class="row">
+            <div class="col-md-5">
+              <div id="addList"></div>
+            </div>
+            <div class="col-md-2">
+              <button id="rightBtn" aria-label="right button" class="btn btn-default btn-lg btn-block"><span class="wj-glyph-right"></span></button>
+              <button id="leftBtn" aria-label="left button" class="btn btn-default btn-lg btn-block"><span class="wj-glyph-left"></span></button>
+              <button id="upBtn" aria-label="up button" class="btn btn-default btn-lg btn-block"><span class="wj-glyph-up"></span></button>
+              <button id="downBtn" aria-label="down button" class="btn btn-default btn-lg btn-block"><span class="wj-glyph-down"></span></button>
+            </div>
+            <div class="col-md-5">
+              <div id="columnList"></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-8 col-md-8">
+            <h3>See the result here:</h3>
+            <ul id="selectedColumns"></ul>
+            <div id="theGrid"></div>
+        </div>
+      </div>
+    </main>
+</body>
+
+</html>

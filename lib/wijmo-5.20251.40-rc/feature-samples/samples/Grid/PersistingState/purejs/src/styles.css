@@ -1,0 +1,19 @@
+.wj-flexgrid {
+  max-height: 250px;
+  margin: 10px 0;
+}
+.wj-flexgrid .wj-cell {
+  padding: 6px 8px;
+}
+body {
+  margin-bottom: 20px;
+}
+
+.high-val {
+  color: darkgreen;
+  font-weight: bold;
+}
+.low-val {
+  color: darkred;
+  font-weight: bold;
+}

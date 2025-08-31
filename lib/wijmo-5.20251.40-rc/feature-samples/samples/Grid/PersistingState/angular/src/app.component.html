@@ -1,0 +1,35 @@
+<main class="container-fluid">
+    <wj-flex-grid
+      #flexGrid
+      [itemsSource]="data"
+    >
+      <wj-flex-grid-column
+        *ngFor="let col of initialCols"
+        [header]="col.header"
+        [binding]="col.binding"
+        [width]="col.width"
+        [dataMap]="getDataMap(col.binding)"
+        [editor]="getEditor(col.binding)"
+        [cellTemplate]="getTemp(col.binding)"
+      >
+        <ng-container *ngIf="hasTemplate(col.binding)">
+          <ng-template wjFlexGridCellTemplate [cellType]="'Cell'" let-cell="cell">
+            <span
+              [innerHTML]="
+                getTemplate(col.binding, cell)
+                  ? getTemplate(col.binding, cell).html
+                  : ''
+              "
+            ></span>
+          </ng-template>
+        </ng-container>
+      </wj-flex-grid-column>
+      <wj-flex-grid-filter #filter></wj-flex-grid-filter>
+    </wj-flex-grid>
+    <br />
+    <button class="btn btn-default" (click)="saveLayout()">Save State</button>
+    <button class="btn btn-default" (click)="restoreLayout()">
+      Restore State
+    </button>
+  </main>
+  

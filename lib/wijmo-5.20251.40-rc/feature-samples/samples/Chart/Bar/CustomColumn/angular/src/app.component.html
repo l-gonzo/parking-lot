@@ -1,0 +1,9 @@
+<div class="container-fluid">
+    <wj-flex-chart #chart [chartType]="'Column'" [bindingX]="'name'" [itemsSource]="data" (initialized)="initialized(chart, $event)"
+        [palette]="[ 'rgb(253, 191, 111)', 'rgb(255, 127, 0)' , 'rgb(166, 206, 227)', 'rgb(31, 120, 180)' ]">
+        <wj-flex-chart-legend [position]="'Bottom'">
+        </wj-flex-chart-legend>
+        <wj-flex-chart-axis wjProperty="axisY" title="temperature, F"></wj-flex-chart-axis>
+        <wj-flex-chart-animation></wj-flex-chart-animation>
+    </wj-flex-chart>
+</div>

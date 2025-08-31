@@ -1,0 +1,21 @@
+{
+    "name": "sample-ts",
+    "version": "0.0.0",
+    "scripts": {
+        "start": "lite-server"
+    },
+    "private": true,
+    "dependencies": {
+        "@mescius/wijmo.webcomponents.all": "5.20251.40-rc",
+        "@webcomponents/webcomponentsjs": "1.2.0",
+        "bootstrap": "3.3.7",
+        "jszip": "3.1.3",
+        "systemjs-plugin-babel": "0.0.25",
+        "systemjs-plugin-css": "0.1.37"
+    },
+    "devDependencies": {
+        "lite-server": "2.4.0",
+        "browser-sync": "2.27.7",
+        "typescript": "3.2.4"
+    }
+}

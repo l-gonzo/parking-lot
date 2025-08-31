@@ -1,0 +1,13 @@
+body {
+    margin-bottom: 24px;
+}
+
+span.wj-axis-x.wj-label {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+}
+
+span.wj-title {
+    background: transparent;
+}

@@ -1,0 +1,6 @@
+Column Styling
+==============
+
+[FlexGrid](/wijmo/api/classes/wijmo_grid.flexgrid.html) [Columns](/wijmo/api/classes/wijmo_grid.column.html) have a few properties that affect styling: [cssClass](/wijmo/api/classes/wijmo_grid.column.html#cssclass), [align](/wijmo/api/classes/wijmo_grid.column.html#align) and [wordWrap](/wijmo/api/classes/wijmo_grid.column.html#wordwrap).  The [cssClass](/wijmo/api/classes/wijmo_grid.column.html#cssclass) is the most powerful and flexible of the three properties, but [align](/wijmo/api/classes/wijmo_grid.column.html#align) and [wordWrap](/wijmo/api/classes/wijmo_grid.column.html#wordwrap) are simple and convenient. Also, [align](/wijmo/api/classes/wijmo_grid.column.html#align) and [wordWrap](/wijmo/api/classes/wijmo_grid.column.html#wordwrap) apply to all cells, including headers, while [cssClass](/wijmo/api/classes/wijmo_grid.column.html#cssclass) applies only to scrollable cells.
+
+[Learn about FlexGrid](/wijmo/flexgrid-javascript-data-grid) | [FlexGrid API Reference](/wijmo/api/classes/wijmo_grid.flexgrid.html)

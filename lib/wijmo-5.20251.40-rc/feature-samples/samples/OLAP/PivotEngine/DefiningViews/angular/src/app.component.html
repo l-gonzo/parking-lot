@@ -1,0 +1,43 @@
+<div class="container-fluid">
+    <div id="buttons" class="buttons" (click)="onButtonClick($event)">
+        <button id="basic" class="btn btn-success">
+            Quarterly/Platform View
+        </button>
+        <button id="region" class="btn btn-success">
+            Regional View
+        </button>
+        <button id="agent-product" class="btn btn-success">
+            Agent/Product View
+        </button>
+        <button id="quarter-month" class="btn btn-success">
+            Quarterly/Monthly View
+        </button>
+    </div>
+
+    <p>
+        Use these buttons to save and load views:
+    </p>
+    <div class="buttons">
+        <button id="save" class="btn btn-primary" (click)="onSaveClick()">
+            Save View
+        </button>
+        <button id="load" class="btn btn-primary" (click)="onLoadClick()">
+            Load View
+        </button>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-6">
+            <p>
+                Use the <b>PivotPanel</b> control to edit the view:
+            </p>
+            <wj-pivot-panel [itemsSource]="ng"></wj-pivot-panel>
+        </div>
+        <div class="col-sm-6">
+            <p>
+                Use the <b>PivotGrid</b> control to see the results:
+            </p>
+            <wj-pivot-grid [itemsSource]="ng"></wj-pivot-grid>
+        </div>
+    </div>
+</div>

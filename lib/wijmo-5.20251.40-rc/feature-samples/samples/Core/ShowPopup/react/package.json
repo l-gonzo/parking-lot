@@ -1,0 +1,33 @@
+{
+    "name": "sample-ts",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "scripts": {
+        "start": "lite-server"
+    },
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "@mescius/wijmo.react.all": "5.20251.40-rc",
+        "bootstrap": "3.3.7",
+        "typescript": "5.2.2",
+        "systemjs-plugin-css": "0.1.37",
+        "systemjs-plugin-babel": "0.0.25",
+        "jszip": "3.1.3",
+        "xmldom": "0.6.0",
+        "react": "19.0.0",
+        "react-dom": "19.0.0",
+        "redux": "5.0.1",
+        "react-redux": "9.2.0",
+        "react-use-event-hook": "0.9.6",
+        "@types/react": "19.0.0",
+        "@types/react-dom": "19.0.0",
+        "@types/react-redux": "7.1.34"
+    },
+    "devDependencies": {
+        "lite-server": "^2.4.0",
+        "browser-sync": "^2.26.14",
+        "fs-jetpack": "^2.1.1"
+    }
+}

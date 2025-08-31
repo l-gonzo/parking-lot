@@ -1,0 +1,34 @@
+<div class="container-fluid">
+    <div class="form-group">
+        <label for="theInputDateTime">InputDateTime:</label>
+        <wj-input-date-time #theInputDateTime id="theInputDateTime" [value]="date">
+        </wj-input-date-time>
+    </div>
+    <div class="form-group">
+        <label for="theFormatCombo">Format:</label>
+        <wj-combo-box #theFormatCombo id="theFormatCombo" 
+            [itemsSource]="formats"
+            [isRequired]="false"
+            [isEditable]="true"
+            [selectedIndex]="-1"
+            (textChanged)="textChanged(theFormatCombo)">
+        </wj-combo-box>
+        <span>(default: "g")</span>
+    </div>
+    <p>
+        The current date/time is:<b>{{ theInputDateTime.value | date:'EEEE, MMMM d, y, h:mm:ss a'}}</b>.
+    </p>
+    <div class="form-group">
+        <label for="theInputDateTimeReadOnly">ReadOnly:</label>
+        <wj-input-date-time #theInputDateTimeReadOnly id="theInputDateTimeReadOnly" 
+            [value]="theInputDateTime.value"
+            [isReadOnly]="true"
+            [showDropDownButton]="false">
+        </wj-input-date-time>
+    </div>
+    <div class="form-group">
+        <label for="withPlaceholder">with Placeholder:</label>
+        <wj-input-date-time #withPlaceholder id="withPlaceholder" [value]="null" [placeholder]="'Select date and time'">
+        </wj-input-date-time>
+    </div>
+</div>

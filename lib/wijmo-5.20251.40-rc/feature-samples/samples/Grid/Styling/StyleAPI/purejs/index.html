@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>MESCIUS Wijmo FlexGrid Style API</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<!-- SystemJS -->
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/systemjs/0.21.5/system.src.js" integrity="sha512-skZbMyvYdNoZfLmiGn5ii6KmklM82rYX2uWctBhzaXPxJgiv4XBwJnFGr5k8s+6tE1pcR1nuTKghozJHyzMcoA==" crossorigin="anonymous"></script>
+	<script src="systemjs.config.js">
+	</script>
+	<script>
+		System.import('./src/app');
+	</script>
+</head>
+
+<body>
+	<main class="container-fluid">
+		<div class="col-md-4">
+		<div class="panel-group">
+			<div class="panel panel-default">
+                <div class="panel-heading">
+                    <h4 class="panel-title">
+                        Toggle Class
+                    </h4>
+                </div>
+                <div class="panel-body">
+                    <ul class="list-inline">
+						<li>
+                            <button class="btn btn-default" id="applyStyle1">Toggle Class on Selection</button>
+                        </li>
+						<li>
+                            <button class="btn btn-default" id="applyStyle4">Toggle Class on Headers</button>
+                        </li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		</div>
+		<div class="col-md-4">
+		<div class="panel-group">
+			<div class="panel panel-default">
+                <div class="panel-heading">
+                    <h4 class="panel-title">
+                        Apply & Remove Styles
+                    </h4>
+                </div>
+                <div class="panel-body">
+                    <ul class="list-inline">
+						<li>
+							<select id="cboStyle">
+                                <option value="0" selected>Inline</option>
+                                <option value="1">Class-based</option>
+                            </select>
+						</li>
+						<li>
+                            <button class="btn btn-default" id="applyStyle2">Apply</button>
+                        </li>
+						<li>
+							<button class="btn btn-default" id="removeStyle2">Remove</button>
+                        </li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		</div>
+		<div class="col-md-4">
+		<div class="panel-group">
+			<div class="panel panel-default">
+                <div class="panel-heading">
+                    <h4 class="panel-title">
+                        Clear Styles
+                    </h4>
+                </div>
+                <div class="panel-body">
+                    <ul class="list-inline">
+						<li>
+                            <button class="btn btn-default" id="clearAllStyles1">Clear all styles from selection</button>
+                        </li>
+						<li>
+                            <button class="btn btn-default" id="clearAllStyles2">Clear all styles from Grid</button>
+                        </li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div id="theGrid"></div>
+    </main>
+</body>
+</html>

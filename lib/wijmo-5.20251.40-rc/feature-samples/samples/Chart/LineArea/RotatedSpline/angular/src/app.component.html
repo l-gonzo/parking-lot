@@ -1,0 +1,11 @@
+<div class="container-fluid">
+    <wj-flex-chart [itemsSource]="data" [bindingX]="'month'" [chartType]="'SplineSymbols'" [rotated]="true"
+        [header]="'Monthly Mean Temperature'" [palette]="palette" [tooltipContent] = "tooltip" [symbolSize]="12">
+        <wj-flex-chart-axis [wjProperty]="'axisX'" [format]="xfmt"></wj-flex-chart-axis>
+        <wj-flex-chart-axis [wjProperty]="'axisY'" [reversed]="true" [majorGrid]="false" [minorGrid]="true" ></wj-flex-chart-axis>
+        <wj-flex-chart-series [binding]="'ny'" [name]="'New York 🗽'" [style]="{ fill: 'white', strokeWidth: 1 }"></wj-flex-chart-series>
+        <wj-flex-chart-series [binding]="'la'" [name]="'Los Angeles 🌴'" [style]="{ fill: 'white', strokeWidth: 1 }"></wj-flex-chart-series>
+
+        <wj-flex-chart-animation [animationMode]="'Point'"></wj-flex-chart-animation>
+    </wj-flex-chart>
+</div>

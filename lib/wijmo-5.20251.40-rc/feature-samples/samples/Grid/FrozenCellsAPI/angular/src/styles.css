@@ -1,0 +1,79 @@
+.wj-flexgrid {
+    max-height: 400px;
+    max-width: 1000px;
+    margin: 10px 0;
+}
+
+/* style frozen cells */
+.wj-cell.wj-frozen:not(.wj-header):not(.wj-group):not(.wj-state-selected):not(.wj-state-multi-selected),
+.wj-cell.wj-frozen.wj-alt:not(.wj-header):not(.wj-group):not(.wj-state-selected):not(.wj-state-multi-selected) {
+    background: rgb(255, 255, 125);
+}
+
+html,
+body {
+    height: 800px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.container-fluid {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    box-sizing: border-box;
+    overflow: hidden;
+    margin: 0px 10px
+}
+
+#freezeControls {
+    max-width:1000px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+#freezeControls h2 {
+    color: #007bff;
+    margin-bottom: 20px;
+}
+
+.control-group {
+    margin-bottom: 15px;
+}
+
+#errorMsg {
+    color: #dc3545;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.grid-container {
+    flex-grow: 1;
+    min-height: 0;
+    /* Important for Firefox */
+    display: flex;
+    flex-direction: column;
+}
+
+.inputRow{
+    display: flex;
+    justify-content: space-between;
+}
+
+.ctrl{
+    width: 100%;
+    margin: 0px 10px;
+}
+
+.freezeBtns button{
+    margin: 10px
+}
+
+.flex-container {
+    display: flex;
+}

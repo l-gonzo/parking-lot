@@ -1,0 +1,9 @@
+<main class="container-fluid">
+    <!-- the grid -->
+    <wj-flex-grid #flex [autoGenerateColumns]="false" [(itemsSource)]="data" [noDataOverlayContent]="'No data available'">
+        <wj-flex-grid-column [binding]="'country'" [header]="'Country'" [width]="'2*'"></wj-flex-grid-column>
+        <wj-flex-grid-column [binding]="'sales'" [header]="'Sales'" [width]="'*'" [format]="n2"></wj-flex-grid-column>
+        <wj-flex-grid-column [binding]="'expenses'" [header]="'Expenses'" [width]="'*'"
+            [format]="n2"></wj-flex-grid-column>
+    </wj-flex-grid>
+</main>

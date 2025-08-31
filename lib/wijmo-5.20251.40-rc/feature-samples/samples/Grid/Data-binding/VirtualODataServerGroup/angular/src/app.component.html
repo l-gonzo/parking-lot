@@ -1,0 +1,23 @@
+<main class="container-fluid">
+    <div>
+        <h4>ODataVirtualCollectionView with server-based grouping</h4>
+        <wj-flex-grid #virtualGrid [(itemsSource)]="virtualOrderDetails" [isReadOnly]="true">
+            <wj-flex-grid-filter [defaultFilterType]="'Condition'"></wj-flex-grid-filter>
+            <wj-flex-grid-column [binding]="'AccountNumber'" [header]="'Account Number'" [dataType]="'String'"
+                [visible]="false"></wj-flex-grid-column>
+            <wj-flex-grid-column [binding]="'PurchaseOrderNumber'" [header]="'Purchase Order Number'"
+                [dataType]="'String'" [width]="'*'" [minWidth]="200"></wj-flex-grid-column>
+            <wj-flex-grid-column [binding]="'SalesOrderNumber'" [header]="'Sales Order Number'" [dataType]="'String'"
+                [width]="'*'" [minWidth]="200"></wj-flex-grid-column>
+            <wj-flex-grid-column [binding]="'SubTotal'" [header]="'Sub Total'"
+                [dataType]="'Number'"></wj-flex-grid-column>
+            <wj-flex-grid-column [binding]="'TaxAmt'" [header]="'Tax Amount'"
+                [dataType]="'Number'"></wj-flex-grid-column>
+            <wj-flex-grid-column [binding]="'Freight'" [header]="'Freight'" [dataType]="'Number'"></wj-flex-grid-column>
+            <wj-flex-grid-column [binding]="'TotalDue'" [header]="'Total Due'"
+                [dataType]="'Number'"></wj-flex-grid-column>
+            <wj-flex-grid-column [binding]="'ModifiedDate'" [header]="'Modified Date'" [dataType]="'Date'"
+                [format]="'d'"></wj-flex-grid-column>
+        </wj-flex-grid>
+    </div>
+</main>

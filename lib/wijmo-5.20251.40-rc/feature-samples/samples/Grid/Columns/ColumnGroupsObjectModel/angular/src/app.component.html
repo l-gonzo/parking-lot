@@ -1,0 +1,71 @@
+<main class="container-fluid">
+    <label>
+        Collapse/Expand Animation
+        <input id="animated" type="checkbox" [(ngModel)]="animated"/>
+    </label>
+    <label>
+        Use cell templates
+        <input type="checkbox" [(ngModel)]="useCellTemplates"/>
+    </label>
+    <wj-flex-grid #grid [ngClass]="{'animated': animated}"
+        headersVisibility="Column"
+        showSelectedHeaders="All"
+        [alternatingRowStep]="0"
+        [showMarquee]="true"
+        [autoGenerateColumns]="false"
+        [itemsSource]="data">
+
+        <wj-flex-grid-column-group binding="name" header="Name" [width]="150" ></wj-flex-grid-column-group>
+        <wj-flex-grid-column-group binding="currency" header="Curr" [width]="80" align="center" ></wj-flex-grid-column-group>
+        <wj-flex-grid-column-group #allocGr header="Allocation" align="center" collapseTo="alloc.amount">
+            <ng-template wjFlexGridCellTemplate [cellType]="'ColumnHeader'" [autoSizeRows]="false" let-cell="cell" *ngIf="useCellTemplates">   
+                <input type="checkbox" [(ngModel)]="allocGr.isCollapsed">
+                {{cell.col.header}}
+            </ng-template>
+            <wj-flex-grid-column-group binding="alloc.stock" header="Stocks" format="p0" [width]="80" >
+                <ng-template wjFlexGridCellTemplate [cellType]="'Cell'" let-cell="cell" *ngIf="useCellTemplates"> 
+                    <span [class]="grid.getCellData(cell.row.index, cell.col.index, false) > .2 ? 'big-val' : 'small-val'">
+                        {{grid.getCellData(cell.row.index, cell.col.index, true)}}
+                    </span>
+                </ng-template>
+            </wj-flex-grid-column-group>
+            <wj-flex-grid-column-group binding="alloc.bond" header="Bonds" format="p0" [width]="80" >
+                <ng-template wjFlexGridCellTemplate [cellType]="'Cell'" let-cell="cell" *ngIf="useCellTemplates"> 
+                    <span [class]="grid.getCellData(cell.row.index, cell.col.index, false) > .2 ? 'big-val' : 'small-val'">
+                        {{grid.getCellData(cell.row.index, cell.col.index, true)}}
+                    </span>
+                </ng-template>
+            </wj-flex-grid-column-group>
+            <wj-flex-grid-column-group header="Detail" align="center" >
+                <wj-flex-grid-column-group binding="alloc.cash" header="Cash" format="p0" [width]="80" >
+                    <ng-template wjFlexGridCellTemplate [cellType]="'Cell'" let-cell="cell" *ngIf="useCellTemplates"> 
+                        <span [class]="grid.getCellData(cell.row.index, cell.col.index, false) > .2 ? 'big-val' : 'small-val'">
+                            {{grid.getCellData(cell.row.index, cell.col.index, true)}}
+                        </span>
+                    </ng-template>
+                </wj-flex-grid-column-group>
+                <wj-flex-grid-column-group binding="alloc.other" header="Other" format="p0" [width]="80" >
+                    <ng-template wjFlexGridCellTemplate [cellType]="'Cell'" let-cell="cell" *ngIf="useCellTemplates"> 
+                        <span [class]="grid.getCellData(cell.row.index, cell.col.index, false) > .2 ? 'big-val' : 'small-val'">
+                            {{grid.getCellData(cell.row.index, cell.col.index, true)}}
+                        </span>
+                    </ng-template>
+                </wj-flex-grid-column-group>
+            </wj-flex-grid-column-group>
+            <wj-flex-grid-column-group binding="alloc.amount" header="Amount" format="c0" [width]="100" cssClass="main-column" ></wj-flex-grid-column-group>
+        </wj-flex-grid-column-group>
+        <wj-flex-grid-column-group header="Perf" align="center" > 
+            <wj-flex-grid-column-group header="Short" align="center" collapseTo="perf.ytd" [isCollapsed]="true" >
+                <wj-flex-grid-column-group binding="perf.ytd" header="YTD" format="p2" [width]="100" cssClass="main-column" ></wj-flex-grid-column-group>
+                <wj-flex-grid-column-group binding="perf.m1" header="1 M" format="p2" [width]="80" ></wj-flex-grid-column-group>
+            </wj-flex-grid-column-group>
+            <wj-flex-grid-column-group header="Long" align="center" collapseTo="perf.m12" [isCollapsed]="true" >
+                <wj-flex-grid-column-group binding="perf.m6" header="6 M" format="p2" [width]="80" ></wj-flex-grid-column-group>
+                <wj-flex-grid-column-group binding="perf.m12" header="12 M" format="p2" [width]="100" cssClass="main-column" ></wj-flex-grid-column-group>
+            </wj-flex-grid-column-group>
+        </wj-flex-grid-column-group>
+
+
+
+    </wj-flex-grid>
+</main>

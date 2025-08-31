@@ -1,0 +1,21 @@
+label {
+    width: 120px;
+    text-align: right;
+    margin-right: 3px;
+}
+
+body {
+    margin-bottom: 36px;
+}
+
+.wj-calendar .date-weekend {
+    color: red;
+}
+
+.wj-calendar .date-old {
+    background-color: #ddd;
+}
+
+.wj-calendar .date-available {
+    background-color: #d8ffa6;
+}

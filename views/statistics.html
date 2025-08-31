@@ -1,0 +1,40 @@
+<section id="statistics" class="container-fluid px-5 my-5 py-5 justify-content-center">
+    <h2 class="mb-5 text-center display-5">Estadísticas</h2>
+
+    <div class="row g-3 align-items-end justify-content-center mb-5">
+        <div class="col-md-3">
+            <label for="start-date" class="form-label fw-semibold">Desde</label>
+            <input type="date" id="start-date" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <label for="end-date" class="form-label fw-semibold">Hasta</label>
+            <input type="date" id="end-date" class="form-control" />
+        </div>
+        <div class="col-md-2 d-grid">
+            <button id="apply-filters" class="btn btn-primary mt-md-4 py-2">Aplicar Filtros</button>
+        </div>
+    </div>
+
+    <div class="row g-5 justify-content-center mx-auto" style="max-width: 80vw;">
+        <div class="col-12 col-xl-4 col-lg-5">
+            <div class="card shadow-sm p-4 h-100" style="background-color: transparent; color: white;">
+                <h5 class="text-center mb-4">Gasto por Día</h5>
+                <div id="chart1" style="height: 460px;"></div>
+            </div>
+        </div>
+
+        <div class="col-12 col-xl-4 col-lg-5">
+            <div class="card shadow-sm p-4 h-100" style="background-color: transparent; color: white;">
+                <h5 class="text-center mb-4">Entradas por Día</h5>
+                <div id="chart2" style="height: 460px;"></div>
+            </div>
+        </div>
+
+        <div class="col-12 col-xl-4 col-lg-5">
+            <div class="card shadow-sm p-4 h-100" style="background-color: transparent; color: white;">
+                <h5 class="text-center mb-4">Por Tipo de Vehículo</h5>
+                <div id="chart3" style="height: 460px;"></div>
+            </div>
+        </div>
+    </div>
+</section>

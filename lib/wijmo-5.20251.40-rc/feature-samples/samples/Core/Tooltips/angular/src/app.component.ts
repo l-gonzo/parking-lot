@@ -1,0 +1,28 @@
+import 'bootstrap.css';
+import '@mescius/wijmo.styles/wijmo.css';
+import './styles.css';
+//
+
+import '@angular/compiler';
+import { Component, enableProdMode, ɵresolveComponentResources } from '@angular/core';
+
+import { BrowserModule, bootstrapApplication } from '@angular/platform-browser';
+import { WjCoreModule } from '@mescius/wijmo.angular2.core';
+//
+@Component({
+  standalone: true,
+  imports: [WjCoreModule, BrowserModule],
+  selector: 'app-component',
+  templateUrl: 'src/app.component.html',
+})
+export class AppComponent {}
+//
+
+//
+enableProdMode();
+
+// Resolve resources (templateUrl, styleUrls etc), After resolution all URLs have been converted into `template` strings.
+ɵresolveComponentResources(fetch).then(() => {
+  // Bootstrap application
+  bootstrapApplication(AppComponent).catch((err) => console.error(err));
+});

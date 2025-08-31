@@ -1,0 +1,6 @@
+OData and Virtual Data
+======================
+
+The [ODataCollectionView](/wijmo/api/classes/wijmo_odata.odatacollectionview.html) class provides a simple way to connect controls to OData sources. When you create an [ODataCollectionView](/wijmo/api/classes/wijmo_odata.odatacollectionview.html), it starts loading the data in the source. The [ODataVirtualCollectionView](/wijmo/api/classes/wijmo_odata.odatavirtualcollectionview.html) extends [ODataCollectionView](/wijmo/api/classes/wijmo_odata.odatacollectionview.html) to provide **on-demand** loading of data. It does not load the data from the server automatically. Instead, it relies on the [setWindow](/wijmo/api/classes/wijmo_odata.odatavirtualcollectionview.html#setwindow) method to load data fragments (windows) on demand. The grids below show how both classes work. Notice how the grid on the left shows the data being loaded gradually. The grid on the right shows the full record count immediately, but the data will not be loaded until you scroll down.
+
+[Learn about FlexGrid](/wijmo/flexgrid-javascript-data-grid) | [Binding FlexGrid to Virtual OData Documentation](/wijmo/docs/Topics/Grid/DataBinding/Binding-to-Virtual-Odata) | [FlexGrid API Reference](/wijmo/api/classes/wijmo_grid.flexgrid.html)

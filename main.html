@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estacionamiento</title>
+
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="./bootstrap-5.3.7-dist/css/bootstrap.min.css" />
+    <script src="./lib/jquery-3.7.1.min.js"></script>
+    <script src="./bootstrap-5.3.7-dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- jsPDF y JsBarcode -->
+    <script src="./lib/jspdf.umd.min.js" defer></script>
+    <script src="./lib/JsBarcode.all.min.js" defer></script>
+
+    <!-- Swal Alert -->
+    <script src="./lib/sweetalert2.all.min.js" defer></script>
+    <link rel="stylesheet" href="./lib/sweetalert2.min.css" />
+
+    <link rel="stylesheet" href="./lib/wijmo-5.20251.40-rc/Dist/styles/wijmo.min.css">
+    <script src="./lib/wijmo-5.20251.40-rc/Dist/controls/wijmo.min.js"></script>
+    <script src="./lib/wijmo-5.20251.40-rc/Dist/controls/wijmo.chart.min.js"></script>
+    <script src="./lib/wijmo-5.20251.40-rc/Dist/controls/wijmo.grid.min.js"></script>
+
+    <style>
+        body {
+            background-color: #121212;
+            color: #e0e0e0;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background-color: #1e1e1e !important;
+            padding: 0.5rem 1rem;
+        }
+
+        #profile-photo-vav {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #0d6efd;
+        }
+
+        #user-name-tag {
+            color: #0d6efd;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-left: 0.75rem;
+        }
+
+        .navbar-nav .nav-link {
+            color: #bbb;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link:focus {
+            color: #0d6efd;
+        }
+
+        .container {
+            max-width: 80vw;
+            padding-top: 2.5rem;
+            padding-bottom: 2.5rem;
+        }
+
+        h1 {
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        label {
+            font-weight: 600;
+            color: #ccc;
+        }
+
+        .form-control,
+        .form-select {
+            background-color: #2c2c2c;
+            color: #fff;
+            border: 1.5px solid #444;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-control::placeholder,
+        .form-select option {
+            color: #999;
+            opacity: 1;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            background-color: #333;
+            color: #fff;
+            border-color: #0d6efd;
+            box-shadow: 0 0 8px #0d6efd99;
+            outline: none;
+        }
+
+        .btn-primary,
+        .btn-success,
+        .btn-secondary {
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgb(13 110 253 / 0.3);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+            padding: 0.6rem 1.5rem;
+        }
+
+        .btn-primary:hover {
+            background-color: #0b5ed7;
+            box-shadow: 0 6px 18px rgb(11 94 215 / 0.5);
+        }
+
+        .btn-success:hover {
+            background-color: #157347;
+            box-shadow: 0 6px 18px rgb(21 115 71 / 0.5);
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+            box-shadow: 0 6px 18px rgb(90 98 104 / 0.5);
+        }
+
+        .modal-content {
+            background-color: #1e1e1e !important;
+            color: #fff;
+            border-radius: 1rem;
+            border: 1px solid #333;
+        }
+
+        .modal-header,
+        .modal-footer {
+            border-color: #333;
+        }
+
+        iframe#entry-pdf {
+            width: 100%;
+            height: 480px;
+            background-color: #1a1a1a;
+            border-radius: 0.75rem;
+            border: 1px solid #333;
+            box-shadow: 0 6px 15px rgba(13, 110, 253, 0.3);
+            margin-top: 1.5rem;
+        }
+
+        #main-content {
+            width: 80vw;
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            #profile-photo-vav {
+                width: 32px;
+                height: 32px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid px-3 px-md-4 d-flex align-items-center">
+            <img src="" alt="Foto de perfil" id="profile-photo-vav" data-page="userInfo.html" />
+            <a class="navbar-brand" href="#" id="user-name-tag" data-page="userInfo.html">Usuario</a>
+
+            <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="registerEntry.html">Registrar acceso</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="registerExit.html">Registrar salida</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="statistics.html">Estadísticas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="logout();">Cerrar sesión</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content" class="container"></main>
+
+    <script src="./js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,41 @@
+{
+    "name": "sample-ts",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "scripts": {
+        "build": "webpack",
+        "start": "npm run build && webpack-dev-server --open"
+    },
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "@mescius/wijmo.react.all": "5.20251.40-rc",
+        "react": "19.0.0",
+        "react-dom": "19.0.0",
+        "@types/react": "19.0.0",
+        "@types/react-dom": "19.0.0",
+        "@types/jszip": "3.1.4",
+        "@types/node": "14.6.4",
+        "jszip": "3.1.3",
+        "bootstrap": "3.3.7",
+        "csstype": "3.1.2"
+    },
+    "devDependencies": {
+        "@babel/core": "^7.7.7",
+        "@babel/preset-env": "^7.7.7",
+        "@babel/preset-react": "^7.7.4",
+        "babel-loader": "^8.0.6",
+        "copy-webpack-plugin": "4.5.3",
+        "css-loader": "1.0.0",
+        "file-loader": "2.0.0",
+        "html-webpack-plugin": "3.2.0",
+        "source-map-loader": "0.2.4",
+        "style-loader": "0.23.0",
+        "typescript": "5.2.2",
+        "url-loader": "1.1.1",
+        "webpack": "4.29.6",
+        "webpack-cli": "3.2.3",
+        "webpack-dev-server": "3.2.1"
+    }
+}
